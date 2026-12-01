@@ -1,23 +1,9 @@
-require_relative "publish_targets_pids_to_string_key"
-
 namespace :hyacinth do
 
   namespace :publish_targets do
-    # Parses a CSV containing legacy publish targets
-    def parse_csv
-      targets_mapped = {}
-
-      legacy_targets =  "#{Rails.root}/tmp/export-3611-20261113_174913.csv"
-      csv = CSV.open(legacy_targets, 'rb', headers: true) do |csv|
-        csv.each do |row|
-          pid = row['_pid']
-          title = row['title-1:title_sort_portion']
-          targets_mapped[pid] = title
-        end
-      end
-
-      puts targets_mapped
-      return targets_mapped
+    # Legacy publish target pids mapped to their new publish target string keys
+    def new_string_keys_by_legacy_pt_pid
+      @new_string_keys_by_legacy_pt_pid ||= YAML.safe_load_file(File.expand_path('data/legacy_publish_targets.yml', __dir__))
     end
 
     # Phase 1 - Assigning publish targets to projects
@@ -25,7 +11,7 @@ namespace :hyacinth do
     desc 'Assign new publish targets to projects based on their legacy enabled publish targets'
     task assign_projects: :environment do
       # Old digital object publish targets pids mapped to their new active record publish target string keys
-      new_string_keys_by_legacy_pid = NEW_STRING_KEYS_BY_LEGACY_PT_PID
+      new_string_keys_by_legacy_pid = new_string_keys_by_legacy_pt_pid
 
       dry_run = ENV['DRY_RUN'] == 'true'
       puts 'Dry run: no changes will be saved.' if dry_run
@@ -96,12 +82,12 @@ namespace :hyacinth do
 
     # Phase 2 - Assigning publish targets to digital object records
     # Usage: bundle exec rake hyacinth:publish_targets:assign_digital_objects FILE=digital_objects.csv DRY_RUN=true
+    # 
+    # Perform this step based on the data exported from Hyacinth's Solr
+    # Use enabled_publish_target_pid_sim (no longer written after PT changes but present in prod)
+    # Only writes to the digital_object_records_publish_targets table. Fedora isn't read or modified.
     desc 'Assign new publish targets to digital objects'
     task assign_digital_objects: :environment do
-      # TODO:
-      # Perform this step based on the data exported from Solr
-      # Use enabled_publish_target_pid_sim (no longer written after PT changes but present in prod)
-      # Only writes to the digital_object_records_publish_targets table. Fedora isn't read or modified.
 
       # The CSV below includes the following Digital Object fields:
       # pid
@@ -114,7 +100,7 @@ namespace :hyacinth do
       csv_path = File.join(Rails.root, 'tmp', ENV['FILE'])
 
       # Old digital object publish targets pids mapped to their new active record publish target string keys
-      new_string_keys_by_legacy_pid = NEW_STRING_KEYS_BY_LEGACY_PT_PID
+      new_string_keys_by_legacy_pid = new_string_keys_by_legacy_pt_pid
 
       dry_run = ENV['DRY_RUN'] == 'true'
       puts 'Dry run: no changes will be saved.' if dry_run
@@ -215,8 +201,8 @@ namespace :hyacinth do
     desc 'Create publication records for digital objects'
     task assign_publications: :environment do
       # FILE is exported from the publish target's Solr and includes:
-      # fedora3_pid_ssi (Hyacinth pid)
-      # created_at_dtsi (used as the publication's created_at, since the object is already published)
+      # fedora_pid (Hyacinth pid)
+      # created_at (used as the publication's created_at, since the object is already published)
       # The file is in the tmp folder.
       # Only writes to the publications table.
 
@@ -243,17 +229,17 @@ namespace :hyacinth do
       # Digital object records that have this publish target selected (phase 2)
       selected_record_ids = publish_target.digital_object_records.pluck(:id).to_set
 
-      # Published pid => created_at_dtsi
+      # Published pid => created_at
       created_at_by_pid = {}
       CSV.open(csv_path, 'rb', headers: true) do |csv|
         csv.each do |row|
-          pid = row['fedora3_pid_ssi'].to_s.strip
+          pid = row['fedora_pid'].to_s.strip
           if pid.empty?
-            puts "WARNING: row without fedora3_pid_ssi: #{row.to_h}"
+            puts "WARNING: row without fedora_pid: #{row.to_h}"
           elsif created_at_by_pid.key?(pid)
             puts "WARNING: #{pid}: duplicate row"
           else
-            created_at_by_pid[pid] = row['created_at_dtsi']
+            created_at_by_pid[pid] = row['created_at']
           end
         end
       end
@@ -269,9 +255,9 @@ namespace :hyacinth do
       }
       published_record_ids = Set.new
 
-      created_at_by_pid.each do |pid, created_at_dtsi|
+      created_at_by_pid.each do |pid, created_at|
         # Skip legacy publish target records
-        if NEW_STRING_KEYS_BY_LEGACY_PT_PID.key?(pid)
+        if new_string_keys_by_legacy_pt_pid.key?(pid)
           puts "SKIPPED: #{pid}: legacy publish target record"
           counts['SKIPPED'] += 1
           next
@@ -302,8 +288,8 @@ namespace :hyacinth do
         end
 
         begin
-          created_at = Time.zone.parse(created_at_dtsi.to_s)
-          puts "WARNING: #{pid}: no created_at_dtsi, the current time will be used" if created_at.nil?
+          created_at = Time.zone.parse(created_at.to_s)
+          puts "WARNING: #{pid}: no created_at, the current time will be used" if created_at.nil?
           puts "#{pid}: creating publication (created at: #{created_at})"
           Publication.create!(digital_object_record: record, publish_target: publish_target, status: :published, created_at: created_at) unless dry_run
           # In a dry run this number represents records that would be created
