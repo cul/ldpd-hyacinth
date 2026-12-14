@@ -44,8 +44,7 @@ module DigitalObject::Validation
     # A user may have tried to add a publish target that is not allowed for this digital object's project.
     # If so, we'll add an error to the @errors object and notify the user.
     allowed_publish_target_string_keys = allowed_publish_targets.map { |pub_target_data| pub_target_data[:string_key] }
-    active_publish_target_string_keys = @publish_target_string_keys
-    active_publish_target_string_keys.each do |active_publish_target_string_key|
+    @publish_target_string_keys.each do |active_publish_target_string_key|
       unless allowed_publish_target_string_keys.include?(active_publish_target_string_key)
         publish_target = PublishTarget.find_by(string_key: active_publish_target_string_key)
         if publish_target.nil?

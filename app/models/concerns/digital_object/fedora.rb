@@ -86,7 +86,7 @@ module DigitalObject::Fedora
       @ordered_child_digital_object_pids = (@ordered_child_digital_object_pids | risearch_members) & risearch_members
     end
 
-    def load_project_and_publisher_relationships_from_fedora_object!
+    def load_project_relationships_from_fedora_object!
       # Get project relationships
       project_pid = @fedora_object.relationships(PROJECT_MEMBERSHIP_PREDICATE).map { |val| val.gsub('info:fedora/', '') }.first
       Hyacinth::Utils::Logger.logger.info "Missing project for DigitalObject #{project_pid}. This needs to be fixed." if project_pid.nil?

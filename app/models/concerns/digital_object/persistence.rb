@@ -14,7 +14,7 @@ module DigitalObject::Persistence
 
     return false unless @errors.blank? && self.valid?
 
-    mint_draft_doi
+    mint_draft_doi_if_required
 
     return false if @errors.present?
 
@@ -52,7 +52,7 @@ module DigitalObject::Persistence
     # To be overridden by subclasses
   end
 
-  def mint_draft_doi
+  def mint_draft_doi_if_required
     if @mint_reserved_doi_before_save || (@publish_after_save && self.doi.blank?)
       mint_and_store_doi(Hyacinth::Datacite::Doi::IDENTIFIER_STATUS[:draft])
     end

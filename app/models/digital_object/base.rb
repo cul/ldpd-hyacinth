@@ -77,7 +77,7 @@ class DigitalObject::Base
     load_dc_type_from_fedora_object!
     load_dc_identifiers_from_fedora_object!
     load_ezid_from_fedora_object!
-    load_project_and_publisher_relationships_from_fedora_object!
+    load_project_relationships_from_fedora_object!
     load_fedora_hyacinth_ds_data_from_fedora_object!
   end
 
