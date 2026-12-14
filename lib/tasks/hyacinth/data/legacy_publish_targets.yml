@@ -1,0 +1,176 @@
+# Legacy publish target PIDs mapped to the string keys of their new Active Record publish targets.
+# A nil value means the legacy publish target has no new publish target.
+# Production
+'cul:j3tx95x6qp': 'academic_commons' # academic_commons
+'cul:vmcvdnck2d': 'dlc_catalog' # dlc_catalog
+'cul:j9kd51c5qb': 'dlc_catalog' # sites (same publish URL as dlc_catalog)
+'cul:7wm37pvp7v': 'dlc_catalog' # martin-luther
+'cul:63xsj3txph': 'dlc_catalog' # 1968_columbia_crisis
+'cul:wstqjq2dvp': 'dlc_catalog' # global_revolutions
+'cul:fqz612jmmn': 'dlc_catalog' # aj_downing_legacy
+'cul:xd2547d9gk': 'dlc_catalog' # field_playing_cards
+'cul:bk3j9kd733': 'dlc_catalog' # amiri_baraka
+'cul:g79cnp5j44': 'dlc_catalog' # cox_oral_history
+'cul:wm37pvmfq6': 'dlc_catalog' # art_properties
+'cul:0p2ngf1wxk': 'dlc_catalog' # arthur_mitchell
+'cul:pg4f4qrh2h': 'dlc_catalog' # avery_trade_catalogs
+'cul:5x69p8czpg': 'dlc_catalog' # avery_architectural_ephemera
+'cul:j3tx95x6pz': 'dlc_catalog' # avery_architectural_novelties
+'cul:8kprr4xmkv': 'dlc_catalog' # obama_oh
+'cul:12jm63xsws': 'dlc_catalog' # bunraku
+'cul:kh18931zs7': 'dlc_catalog' # rosset_china
+'cul:qz612jm6hz': 'dlc_catalog' # biggert
+'cul:n02v6wwqbq': 'dlc_catalog' # butler75
+'cul:xpnvx0k8dr': 'dlc_catalog' # carlyle_photo
+'cul:4qrfj6q5kj': 'dlc_catalog' # ambedkar
+'cul:80gb5mkm8w': 'dlc_catalog' # chamber_of_commerce
+'cul:1g1jwstqww': 'dlc_catalog' # platt_gardens
+'cul:sf7m0cfz2j': 'dlc_catalog' # spanish_civil_war_children_drawings
+'cul:dv41ns1s1h': 'dlc_catalog' # chinese_paper_gods
+'cul:59zw3r22mr': 'dlc_catalog' # choosing_sides
+'cul:6wwpzgmtwr': 'dlc_catalog' # columbia_college_today
+'cul:w9ghx3ffs9': 'dlc_catalog' # columns
+'cul:qrfj6q58g4': 'dlc_catalog' # columbia_university_record
+'cul:51c59zw437': 'dlc_catalog' # corporate_reports
+'cul:wwpzgmsbsn': 'dlc_catalog' # cu_spectator
+'cul:xwdbrv15tk': 'dlc_catalog' # comics
+'cul:v15dv41p6f': 'dlc_catalog' # community_service_society
+'cul:c59zw3r2g2': 'dlc_catalog' # construction_and_evolution_uts
+'cul:sbcc2fqzjr': 'dlc_catalog' # core_curriculum_cc
+'cul:bg79cnp5wx': 'dlc_catalog' # cc_lit_humanities
+'cul:7pvmcvdnrb': 'dlc_catalog' # cornelius_vander_starr
+'cul:4xgxd254ms': 'dlc_catalog' # cuneiform
+'cul:bzkh1893f2': 'dlc_catalog' # digital_scriptorium
+'cul:47d7wm382k': 'dlc_catalog' # dramatic_museum
+'cul:1g1jwstqwx': 'dlc_catalog' # early_modern_futures
+'cul:rfj6q573w6': 'dlc_catalog' # ford_ifp
+'cul:tmpg4f4r66': 'dlc_catalog' # frances_perkins
+'cul:4f4qrfj921': 'dlc_catalog' # franklloydwright
+'cul:2jm63xsjgv': 'dlc_catalog' # lindquist
+'cul:jsxksn0388': 'dlc_catalog' # ggva
+'cul:bcc2fqz6f9': 'dlc_catalog' # hebrew_judaica
+'cul:s7h44j11vf': 'dlc_catalog' # hispanic_institute
+'cul:3xsj3txbtq': 'dlc_catalog' # hubert_h_harrison
+'cul:dbrv15dvhr': 'dlc_catalog' # ferriss
+'cul:wh70rxwds8': 'dlc_catalog' # hrwa
+'cul:fttdz08qqr': 'dlc_catalog' # npf_vietnamese
+'cul:xpnvx0k6vs': 'dlc_catalog' # stokes_iconography
+'cul:r7sqv9s6r9': 'dlc_catalog' # jay_exhibit
+'cul:qfttdz0bms': 'dlc_catalog' # persian_book
+'cul:dbrv15dx79': 'dlc_catalog' # core_100
+'cul:w6m905qg86': 'dlc_catalog' # italian_broadsides
+'cul:00000003xx': 'dlc_catalog' # james_cone
+'cul:x69p8czdnf': 'dlc_catalog' # jeffrey_brodsky_oh
+'cul:sj3tx95xkj': 'dlc_catalog' # jewels_in_her_crown
+'cul:6djh9w0z48': 'dlc_catalog' # jews_corfu
+'cul:g79cnp5j46': 'dlc_catalog' # yardley
+'cul:x95x69p8t9': 'dlc_catalog' # joseph_pulitzer
+'cul:vmcvdncn2s': 'dlc_catalog' # urban_films
+'cul:pvmcvdnczn': 'dlc_catalog' # urban
+'cul:g1jwstqk3c': 'dlc_catalog' # judging_a_book
+'cul:t4b8gthtnh': 'dlc_catalog' # korean_independence
+'cul:5qfttdz0mv': 'dlc_catalog' # lehman_papers
+'cul:9s4mw6m99s': 'dlc_catalog' # ling_long
+'cul:0rxwdbrx0g': 'dlc_catalog' # love_in_action
+'cul:sn02v6x14x': 'dlc_catalog' # bseiso_deeds
+'cul:hx3ffbg98f': 'dlc_catalog' # mmw_photographs
+'cul:866t1g1k7q': 'dlc_catalog' # mechelen
+'cul:3r2280gd4r': 'dlc_catalog' # memory-and-material
+'cul:v9s4mw6mqw': 'dlc_catalog' # mrl
+'cul:8kprr4xh9s': 'dlc_catalog' # music_at_columbia
+'cul:t76hdr7t4j': 'dlc_catalog' # naked_lunch
+'cul:kd51c5b08w': 'dlc_catalog' # nathaniel_fish_moore
+'cul:qnk98sfd5t': 'dlc_catalog' # ny_juvenile_asylum
+'cul:w0vt4b8h7j': 'dlc_catalog' # notable_new_yorkers
+'cul:q573n5td99': 'dlc_catalog' # ohac
+'cul:xd2547d9sm': 'dlc_catalog' # plimpton
+'cul:5tb2rbp04x': 'dlc_catalog' # apis
+'cul:8931zcrjrn': 'dlc_catalog' # photographs_from_css
+'cul:pzgmsbcf1r': 'dlc_catalog' # coney_island
+'cul:6t1g1jwt6w': 'dlc_catalog' # political_ecologies
+'cul:547d7wm3nd': 'dlc_catalog' # quran_in_east_and_west
+'cul:f1vhhmgr1d': 'dlc_catalog' # real_estate_record
+'cul:s4mw6m925s': 'dlc_catalog' # roar-lion-roar
+'cul:9w0vt4b8w0': 'dlc_catalog' # russian_corps
+'cul:76hdr7sr79': 'dlc_catalog' # russian_sheet_music
+'cul:0vt4b8gw1z': 'dlc_catalog' # serlio
+'cul:xsj3tx96b1': 'dlc_catalog' # diaghilev_and_beyond
+'cul:sqv9s4mwg3': 'dlc_catalog' # durst
+'cul:sbcc2fqzjs': 'dlc_catalog' # shakespeare
+'cul:rbnzs7h4j4': 'dlc_catalog' # stonewall_and_beyond
+'cul:rjdfn2z3k5': 'dlc_catalog' # record_of_fugitives
+'cul:3n5tb2rddt': 'dlc_catalog' # tibetan_collection
+'cul:n2z34tmr54': 'dlc_catalog' # time_based_media
+'cul:t76hdr7t4k': 'dlc_catalog' # type_to_print
+'cul:b2rbnzs7vt': 'dlc_catalog' # ulysses_kay
+'cul:00000000b1': 'dlc_catalog' # varsity_show
+'cul:xsj3tx975m': 'dlc_catalog' # viewbooks_window
+'cul:fqz612jmmp': 'dlc_catalog' # wwi_pamphlets
+'cul:h44j0zpcp6': 'dlc_catalog' # white_papers
+'cul:qnk98sfc8h': 'dlc_catalog' # new_york_future
+'cul:g1jwstqmkz': 'dlc_catalog' # yiddish_at_columbia
+'cul:prr4xgxdg4': 'dlc_catalog' # tibet_mirror
+'cul:v15dv41qd4': 'dlc_catalog' # granary
+'cul:g79cnp5j45': 'dlc_catalog' # a_church_is_born
+'cul:8w9ghx3fvb': 'dlc_catalog' # melting_pot
+'cul:cfxpnvx2rd': 'dlc_catalog' # oldknow
+'cul:80gb5mkm8v': 'dlc_catalog' # jay
+'cul:stqjq2bw3h': 'dlc_catalog' # people_in_the_books
+'cul:f1vhhmgr1c': 'dlc_catalog' # reading_of_books
+'cul:sxksn02vn0': 'dlc_catalog' # alexander_gumby
+# Also production but these have different publish endpoint
+'cul:3ffbg79d2p': 'dlc_catalog' # carnegie (/carnegie/publish)
+'cul:sxksn02wxp': 'dlc_catalog' # carnegie_centennial (/carnegie/publish)
+'cul:m0cfxpnx5d': 'dlc_catalog' # lcaaj (/lcaaj/publish)
+'cul:pk0p2ngffw': 'dlc_catalog' # nyre (/nyre/publish)
+'cul:6wwpzgmshn': 'dlc_catalog' # customer_orders (/catalog/index_object)
+# Also production but these are restricted
+'cul:9p8cz8w9q9': 'dlc_catalog' # catalog_restricted (/restricted/catalog/publish)
+'cul:s7h44j0zxt': 'dlc_catalog' # university_seminars_restricted (/restricted/catalog/publish)
+'cul:2v6wwpzgsc': 'dlc_catalog' # customer_orders_restricted (/restricted/catalog/index_object)
+'cul:9w0vt4b8vz': 'dlc_catalog' # restricted_sites (same publish URL as dlc_catalog)
+'cul:hmgqnk9br4': 'dlc_catalog' # composers_forum_collection
+'cul:gtht76hgrc': 'dlc_catalog' # ditson_fund_recordings
+'cul:xwdbrv15p4': 'dlc_catalog' # ford_ifp_restricted
+'cul:prr4xgxdtt': 'dlc_catalog' # de_waal
+
+# Staging
+'cul:z612jm69b6': 'academic_commons_staging' # academic_commons_staging
+'cul:ttdz08kq42': 'dlc_catalog_staging' # dlc_catalog_staging
+'cul:905qfttfbb': 'dlc_catalog_staging' # sites_staging (same publish URL as dlc_catalog_staging)
+'cul:qv9s4mwb9v': 'dlc_catalog_staging' # anticaste
+'cul:z8w9ghx787': 'dlc_catalog_staging' # architectural_letterheads
+'cul:8w9ghx3k67': 'dlc_catalog_staging' # darcus_howe
+'cul:z34tmpg8mv': 'dlc_catalog_staging' # david_byrne
+'cul:bvq83bk5k0': 'dlc_catalog_staging' # demo_site
+'cul:msbcc2fw7n': 'dlc_catalog_staging' # lm_rutherfurd
+'cul:02v6wwq3sc': 'dlc_catalog_staging' # wellington_koo
+# Also staging but these have different publish endpoint
+'cul:0zpc866vpg': 'dlc_catalog_staging' # carnegie_staging (/carnegie/publish)
+'cul:stqjq2bx04': 'dlc_catalog_staging' # lcaaj_staging (/lcaaj/publish)
+'cul:zs7h44j2hb': 'dlc_catalog_staging' # nyre_staging (/nyre/publish)
+# Also staging but these are restricted
+'cul:1c59zw3rgn': 'dlc_catalog_staging' # restricted_catalog_staging (/restricted/catalog/publish)
+'cul:n8pk0p2nw8': 'dlc_catalog_staging' # restricted_sites_staging (same publish URL as dlc_catalog_staging)
+'cul:rbnzs7h692': 'dlc_catalog_staging' # cpemc
+'cul:vt4b8gtkfx': 'dlc_catalog_staging' # time_based_media_staging
+
+# "DELETE" placeholders (not published anywhere) and there are no digital objects using these
+'cul:2bvq83bn49': null # change-this-d784066e-e77b-4b20-ab57-e92989385bc1
+'cul:1zcrjdfq0n': null # change-this-5f5d21e1-d25c-44aa-ad10-5d0f9287bbd4
+'cul:zs7h44j2t3': null # change-this-4844870b-9b76-48c5-a2ff-538afb1154c5
+'cul:s1rn8pk2gr': null # change-this-9f338257-41b3-4965-aa11-1b0c93a4a657
+'cul:x3ffbg7c7h': null # change-this-fbbc0b90-95a8-4e5d-a740-6a573fa298b1
+'cul:tb2rbnzvhv': null # change-this-99fc4007-6634-4afa-a264-4bf80c19f4e5
+'cul:wdbrv15h7j': null # change-this-4ff7cc45-c309-44c1-8ba6-1b46b58da2f1
+'cul:6t1g1jww35': null # change-this-604d6a25-e108-491d-9c9c-88a549b3384e
+'cul:7pvmcvdqkw': null # change-this-2778061a-e6f0-4e01-9f82-8df9b9b52b35
+'cul:bcc2fqz7xc': null # change-this-d2b51dd4-8b6e-42cb-b677-d712afe6c578
+
+# Not published anywhere
+'cul:gf1vhhmj5q': null # arabic_collections (not assigned to any DOs)
+'cul:98sf7m0ctp': null # ebooks (not assigned to any DOs)
+'cul:3xsj3tx9kf': null # miscellaneous_content (assigned to 2 DOs that also use "dlc_catalog" and "dlc_catalog_staging" so these objects would be left with ["dlc_catalog", "dlc_catalog_staging"])
+'cul:m0cfxpnxwq': null # conant_av (restricted) (not assigned to any DOs)
+'cul:qrfj6q57hz': null # change-this-83e26883-e816-4341-a658-e9e04bad59e3 ("IA Stuff") (not assigned to any DOs)
+'cul:t76hdr7w18': null # urban_films (duplicate of cul:vmcvdncn2s) (not assigned to any DOs)
