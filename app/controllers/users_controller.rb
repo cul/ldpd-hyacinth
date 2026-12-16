@@ -13,7 +13,7 @@ class UsersController < ApplicationController
 
   # GET /users/email_list
   def email_list
-    email_addresses = User.all.map(&:email)
+    email_addresses = User.where(is_active: true, account_type: :standard).map(&:email)
     respond_to do |format|
       format.json { render json: email_addresses }
       format.html { render plain: email_addresses.join(',') }
