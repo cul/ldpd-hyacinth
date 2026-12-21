@@ -719,6 +719,17 @@ Hyacinth.DigitalObjectsApp.DigitalObjectEditor.prototype.submitEditorForm = func
         }
       });
       $editorForm.find('.errors').html(Hyacinth.DigitalObjectsApp.renderTemplate('digital_objects_app/widgets/digital_object_editor/_errors.ejs', { errors: digitalObjectCreationResponse['errors'] }));
+      // TODO: Maybe handle publish target modification here
+      // Look for the key "publish_target_modification_without_publish" in the errors object
+      if (digitalObjectCreationResponse['errors'].hasOwnProperty("publish_target_modification_without_publish")) {
+        console.log("Here: ", digitalObjectCreationResponse['errors']);
+        document.querySelector("#publish-targets-reverted-message").classList.remove("hidden");
+        for (var el of document.querySelectorAll('.publish-targets input[type="checkbox"]')) {
+          console.log(el);
+          el.checked = el.getAttribute('data-checkbox-is-checked') === 'true';
+          console.log('after: ', el.getAttribute('data-checkbox-is-checked'));
+        }
+      }
       Hyacinth.scrollToTopOfWindow();
     } else {
       if (digitalObjectCreationResponse['publish_failed']) {

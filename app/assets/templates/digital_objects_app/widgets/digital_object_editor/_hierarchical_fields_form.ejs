@@ -113,6 +113,8 @@
 
   <% if ( digitalObject.publish_targets.length > 0 || (mode == 'edit' && !disallowNonDescriptionFieldEditing && allowedPublishTargets.length > 0) ) { %>
     <h2 class="editor-form-header">Publish Targets</h2>
+    <% // Hide by default, enable it when error happens, remove the hidden class %>
+    <div class="alert alert-info hidden" id="publish-targets-reverted-message">Your publish targets have been reverted to their previous values.</div>
     <div class="publish-targets">
 
       <% activePublishTargetStringKeys = _.map(digitalObject.publish_targets, function(pub_tar){ return pub_tar['string_key']; }); %>
@@ -131,10 +133,11 @@
       %>
 
       <% uniqueSortedActiveAndAllowedPublishTargets.forEach(function(publishTarget){ %>
+        <% var checkboxIsChecked = activePublishTargetStringKeys.indexOf(publishTarget['string_key']) > -1; %>
         <% if (mode == 'edit' && showPublishButton) { %>
           <div class="checkbox">
             <label>
-              <input type="checkbox" class="publish-target-checkbox" value="<%= publishTarget['string_key'] %>" <%= activePublishTargetStringKeys.indexOf(publishTarget['string_key']) > -1 ? 'checked="checked"' : '' %> /> <%= publishTarget['display_label'] %>
+              <input type="checkbox" data-checkbox-is-checked="<%= checkboxIsChecked %>" class="publish-target-checkbox" value="<%= publishTarget['string_key'] %>" <%= checkboxIsChecked ? 'checked' : ''  %> /> <%= publishTarget['display_label'] %>
             </label>
           </div>
         <% } else { %>
