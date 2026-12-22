@@ -12,7 +12,7 @@ module DigitalObject::DigitalObjectRecord
     # For perform_derivative_processing, if a db record for this resource has been previously saved,
     # use that value. Otherwise just use default value set by the DigitalObject::Base or its subclass.
     @perform_derivative_processing = @db_record.new_record? ? @perform_derivative_processing : @db_record.perform_derivative_processing
-    @publish_target_string_keys = self.db_record.publish_targets.map { |publish_target| publish_target.string_key }
+    @publish_target_string_keys = @db_record.publications.where(status: [:published, :publish_pending]).includes(:publish_target).map { |publication| publication.publish_target.string_key }
     @previous_publish_target_string_keys = @publish_target_string_keys
   end
 
@@ -28,12 +28,6 @@ module DigitalObject::DigitalObjectRecord
 
     @db_record.updated_by = @updated_by
     @db_record.updated_at = Time.now # Always setting this manually just in case there aren't any other changes to @db_record (becase otherwise the record's updated_at time wouldn't change automatically)
-
-    found_publish_targets = PublishTarget.where(string_key: @publish_target_string_keys)
-    missing_publish_targets = @publish_target_string_keys - found_publish_targets.map(&:string_key)
-    raise Hyacinth::Exceptions::PublishTargetNotFoundError, "Could not find publish targets: #{missing_publish_targets.join(', ')}" if missing_publish_targets.present?
-
-    self.db_record.publish_targets = found_publish_targets
   end
 
   def set_perform_derivative_processing

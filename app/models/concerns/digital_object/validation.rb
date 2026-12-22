@@ -42,19 +42,10 @@ module DigitalObject::Validation
     # Make sure that none of the identifiers conflict with the PID of another existing Fedora object
     @identifiers.each { |identifier| validate_identifier(identifier) }
 
-    # TODO: Check if @publish_target_string_keys != @previous_publish_target_string_keys
-    # if they do not match AND the user is saving without publishing, then add an error to @errors
-    # In the UI, display this error as a save error and use JS to revert PT selections to their previous values
-    # The error msg that we should the user should tell them that their PT checkboxes got reverted to their previous values
-    # TODO: Test this scenario with a CSV import
-    # When changing PTs, you must save and publish
-    # errors: {
-    # "publish_target_modification_without_publish": [
-    #   "It's not possible to change PTs without performing a publish action. If you'd like to modify PTs, make sure you publish and save."
-    # ] 
-    # + revert publish targets to the previous state
-    #}
-    @errors.add(:publish_target_modification_without_publish, "It's not possible to change PTs without performing a publish action. If you'd like to modify PTs, make sure you publish and save.")
+    # Publish targets can only be changed by publishing
+    if !@publish_after_save && @publish_target_string_keys.sort != @previous_publish_target_string_keys.sort
+      @errors.add(:publish_target_modification_without_publish, "It's not possible to change publish targets without performing a publish action. If you'd like to modify publish targets, make sure you save and publish.")
+    end
 
     # A user may have tried to add a publish target that is not allowed for this digital object's project.
     # If so, we'll add an error to the @errors object and notify the user.

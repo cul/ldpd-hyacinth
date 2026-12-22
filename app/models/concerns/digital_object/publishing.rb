@@ -43,6 +43,8 @@ module DigitalObject::Publishing
 
     update_doi_after_publishing(doi_publish_target, doi_publish_target_response, should_unpublish_from_doi_priority_target)
 
+    @previous_publish_target_string_keys = @publish_target_string_keys
+
     @errors.blank?
   end
 

@@ -91,9 +91,6 @@ module DigitalObject::Persistence
 
       @db_record.save! # Save timestamps + updates to modifed_by, etc.
 
-      # Now that we've persisted publish target changes, we'll update the set of previous publish target string keys
-      @previous_publish_target_string_keys = @publish_target_string_keys
-
       # Write to digital_object_data file
       # NOTE: This file is being written to, but isn't being read by any processes right now.  It's something that
       # we will potentially use more later on when we decouple Hyacinth from Fedora.
