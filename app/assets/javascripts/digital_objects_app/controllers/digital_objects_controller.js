@@ -159,7 +159,6 @@ Hyacinth.DigitalObjectsApp.DigitalObjectsController.prototype.edit = function ()
 
     $('#digital-object-dynamic-content').html(Hyacinth.DigitalObjectsApp.renderTemplate('digital_objects_app/digital_objects/edit.ejs', { digitalObject: digitalObject }));
 
-    
     var digitalObjectEditor = new Hyacinth.DigitalObjectsApp.DigitalObjectEditor('digital-object-editor', {
       mode: mode,
       digitalObject: digitalObject,

@@ -639,6 +639,7 @@ Hyacinth.DigitalObjectsApp.DigitalObjectEditor.prototype.submitEditorForm = func
   Hyacinth.addAlert('Saving...', 'info');
   $editorForm.find('.errors').html(''); //Clear existing errors
   $editorForm.find('.dynamic_field.has-error').removeClass('has-error'); //Remove current error classes
+  $editorForm.find('#publish-targets-reverted-message').addClass('hidden'); //Hide the message about reverted publish targets
 
   var publishTargets = [];
   $editorForm.find('.publish-targets .publish-target-checkbox').each(function () {
@@ -719,15 +720,11 @@ Hyacinth.DigitalObjectsApp.DigitalObjectEditor.prototype.submitEditorForm = func
         }
       });
       $editorForm.find('.errors').html(Hyacinth.DigitalObjectsApp.renderTemplate('digital_objects_app/widgets/digital_object_editor/_errors.ejs', { errors: digitalObjectCreationResponse['errors'] }));
-      // TODO: Maybe handle publish target modification here
-      // Look for the key "publish_target_modification_without_publish" in the errors object
-      if (digitalObjectCreationResponse['errors'].hasOwnProperty("publish_target_modification_without_publish")) {
-        console.log("Here: ", digitalObjectCreationResponse['errors']);
-        document.querySelector("#publish-targets-reverted-message").classList.remove("hidden");
-        for (var el of document.querySelectorAll('.publish-targets input[type="checkbox"]')) {
-          console.log(el);
+      // Publish targets can't be changed without publishing, so we revert the checkboxes to their previous state
+      if (digitalObjectCreationResponse['errors'].hasOwnProperty('publish_target_modification_without_publish')) {
+        $editorForm.find('#publish-targets-reverted-message').removeClass('hidden');
+        for (var el of $editorForm.find('.publish-targets .publish-target-checkbox')) {
           el.checked = el.getAttribute('data-checkbox-is-checked') === 'true';
-          console.log('after: ', el.getAttribute('data-checkbox-is-checked'));
         }
       }
       Hyacinth.scrollToTopOfWindow();

@@ -202,6 +202,23 @@ RSpec.describe DigitalObject::Base, :type => :model do
       end
     end
 
+    context "when publish targets change" do
+      let(:publish_target_data) { [{ 'string_key' => 'test_publish_target_1' }] }
+
+      it "adds a validation error when the object isn't published" do
+        new_item = DigitalObject::Item.new
+        new_item.set_digital_object_data(minimal_item_digital_object_data.merge('publish_targets' => publish_target_data), false)
+        expect(new_item.valid?).to eq(false)
+        expect(new_item.errors[:publish_target_modification_without_publish]).to be_present
+      end
+
+      it "doesn't add a validation error when the object is published" do
+        new_item = DigitalObject::Item.new
+        new_item.set_digital_object_data(minimal_item_digital_object_data.merge('publish_targets' => publish_target_data, 'publish' => 'true'), false)
+        expect(new_item.valid?).to eq(true)
+      end
+    end
+
     describe "for an object that was previously saved" do
       let(:new_project) { FactoryBot.create(:project) }
       it "can update the project to a different value" do
@@ -226,7 +243,6 @@ RSpec.describe DigitalObject::Base, :type => :model do
         expect(group).to be_instance_of(DigitalObject::Group)
         expect(group.identifiers).to eq(sample_group_digital_object_data['identifiers'])
         expect(group.project.string_key).to eq('test')
-        expect(group.publish_targets.map(&:string_key).sort).to eq(['test_publish_target_1'])
         expect(group.dynamic_field_data).to eq(sample_group_digital_object_data['dynamic_field_data'])
 
         expect(group.created_by).to be_nil # Because we didn't set created_by
@@ -257,7 +273,6 @@ RSpec.describe DigitalObject::Base, :type => :model do
         expect(new_group_with_parent_group.identifiers).to eq(second_sample_group_digital_object_data['identifiers'])
         expect(new_group_with_parent_group.parent_digital_object_pids).to eq([parent_group_pid])
         expect(new_group_with_parent_group.project.string_key).to eq('test')
-        expect(new_group_with_parent_group.publish_targets.map(&:string_key).sort).to eq(['test_publish_target_1'])
         expect(new_group_with_parent_group.dynamic_field_data).to eq(second_sample_group_digital_object_data['dynamic_field_data'])
 
         expect(new_group_with_parent_group.created_by).to be_nil # Because we didn't set created_by
@@ -274,7 +289,6 @@ RSpec.describe DigitalObject::Base, :type => :model do
         expect(item).to be_instance_of(DigitalObject::Item)
         expect(item.identifiers).to eq(sample_item_digital_object_data['identifiers'])
         expect(item.project.string_key).to eq('test')
-        expect(item.publish_targets.map(&:string_key).sort).to eq(['test_publish_target_1', 'test_publish_target_2'])
         expect(item.dynamic_field_data).to eq(sample_item_digital_object_data['dynamic_field_data'])
 
         expect(item.created_by).to be_nil # Because we didn't set created_by
@@ -305,7 +319,6 @@ RSpec.describe DigitalObject::Base, :type => :model do
         expect(new_item_with_parent_group.identifiers).to eq(sample_item_digital_object_data['identifiers'])
         expect(new_item_with_parent_group.parent_digital_object_pids).to eq([parent_group_pid])
         expect(new_item_with_parent_group.project.string_key).to eq('test')
-        expect(new_item_with_parent_group.publish_targets.map(&:string_key).sort).to eq(['test_publish_target_1', 'test_publish_target_2'])
         expect(new_item_with_parent_group.dynamic_field_data).to eq(sample_item_digital_object_data['dynamic_field_data'])
 
         expect(new_item_with_parent_group.created_by).to be_nil # Because we didn't set created_by
@@ -322,7 +335,6 @@ RSpec.describe DigitalObject::Base, :type => :model do
         expect(asset).to be_instance_of(DigitalObject::Asset)
         expect(asset.identifiers).to eq(sample_asset_digital_object_data['identifiers'])
         expect(asset.project.string_key).to eq('test')
-        expect(asset.publish_targets.map(&:string_key).sort).to eq(['test_publish_target_2'])
         expect(asset.dynamic_field_data).to eq(sample_asset_digital_object_data['dynamic_field_data'])
 
         expect(asset.created_by).to be_nil # Because we didn't set created_by
@@ -356,7 +368,6 @@ RSpec.describe DigitalObject::Base, :type => :model do
         expect(new_asset_with_parent_item.identifiers).to eq(sample_asset_digital_object_data['identifiers'])
         expect(new_asset_with_parent_item.parent_digital_object_pids).to eq([parent_item_pid])
         expect(new_asset_with_parent_item.project.string_key).to eq('test')
-        expect(new_asset_with_parent_item.publish_targets.map(&:string_key).sort).to eq(['test_publish_target_2'])
         expect(new_asset_with_parent_item.dynamic_field_data).to eq(sample_asset_digital_object_data['dynamic_field_data'])
 
         expect(new_asset_with_parent_item.created_by).to be_nil # Because we didn't set created_by
@@ -373,15 +384,26 @@ RSpec.describe DigitalObject::Base, :type => :model do
         expect(DigitalObject::Base.find(item.pid).pid).to eq(item.pid)
     end
 
-    it "saves the selected publish targets and removes deselected ones" do
+    it "publishes to the selected publish targets and unpublishes from deselected ones" do
+      allow_any_instance_of(PublishTarget).to receive(:unpublish_digital_object).and_return(double(code: 200))
       item = DigitalObject::Item.new
-      item.set_digital_object_data(minimal_item_digital_object_data.merge('publish_targets' => [{ 'string_key' => 'test_publish_target_1' }, { 'string_key' => 'test_publish_target_2' }]), false)
+      allow(item).to receive(:mint_and_store_doi)
+      item.set_digital_object_data(minimal_item_digital_object_data.merge('publish' => 'true', 'publish_targets' => [{ 'string_key' => 'test_publish_target_1' }, { 'string_key' => 'test_publish_target_2' }]), false)
       expect(item.save).to eq(true)
       expect(DigitalObject::Base.find(item.pid).publish_target_string_keys).to contain_exactly('test_publish_target_1', 'test_publish_target_2')
 
-      item.set_digital_object_data({ 'publish_targets' => [{ 'string_key' => 'test_publish_target_2' }] }, true)
+      item.set_digital_object_data({ 'publish' => 'true', 'publish_targets' => [{ 'string_key' => 'test_publish_target_2' }] }, true)
       expect(item.save).to eq(true)
       expect(DigitalObject::Base.find(item.pid).publish_target_string_keys).to eq(['test_publish_target_2'])
+    end
+
+    it "loads publish targets from published and pending publications" do
+      item = DigitalObject::Item.new
+      item.set_digital_object_data(minimal_item_digital_object_data, false)
+      expect(item.save).to eq(true)
+      item.db_record.publications.create!(publish_target: PublishTarget.find_by!(string_key: 'test_publish_target_1'), status: :publish_pending)
+      item.db_record.publications.create!(publish_target: PublishTarget.find_by!(string_key: 'test_publish_target_2'), status: :unpublished)
+      expect(DigitalObject::Base.find(item.pid).publish_target_string_keys).to eq(['test_publish_target_1'])
     end
 
     it 'calls before_save' do
@@ -470,6 +492,9 @@ RSpec.describe DigitalObject::Base, :type => :model do
       end
 
       it "indexes both publish targets" do
+        allow(item).to receive(:mint_and_store_doi)
+        item.set_digital_object_data({ 'publish' => 'true', 'publish_targets' => [{ 'string_key' => 'test_publish_target_1' }, { 'string_key' => 'test_publish_target_2' }] }, true)
+        expect(item.save).to eq(true)
         params = { q: "pid:\"#{item.pid}\"", fq: 'enabled_publish_target_string_key_sim:(test_publish_target_1 AND test_publish_target_2)' }
         expect(Hyacinth::Utils::SolrUtils.solr.get('select', params: params)['response']['numFound']).to eq(1)
       end
@@ -547,7 +572,7 @@ RSpec.describe DigitalObject::Base, :type => :model do
     context "when publishing after saving" do
       let(:item) {
         item = DigitalObjectType.get_model_for_string_key(sample_item_digital_object_data['digital_object_type']['string_key']).new()
-        item.set_digital_object_data(sample_item_digital_object_data, false)
+        item.set_digital_object_data(sample_item_digital_object_data.merge('publish_targets' => [{ 'string_key' => 'test_publish_target_1' }]), false)
         item.publish_after_save = true
         item
       }

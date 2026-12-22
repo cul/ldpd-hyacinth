@@ -6,11 +6,6 @@
    "project" : {
       "string_key" : "test"
    },
-   "publish_targets":[
-      {
-         "string_key" : "test_publish_target_2"
-      }
-   ],
    "import_file": {
       "main": {
          "import_type" : "internal",

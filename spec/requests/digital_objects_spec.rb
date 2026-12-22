@@ -173,6 +173,13 @@ RSpec.describe "DigitalObjects", type: :request do
         post(digital_objects_path, params: {
           digital_object_data_json: JSON.generate(sample_item_digital_object_data)
         })
+
+        # Publish targets can only be added by publishing, so create the publications directly instead of making publish requests
+        item = DigitalObject::Base.find(JSON.parse(response.body)['pid'])
+        ['test_publish_target_1', 'test_publish_target_2'].each do |string_key|
+          item.db_record.publications.create!(publish_target: PublishTarget.find_by!(string_key: string_key), status: :published)
+        end
+        DigitalObject::Base.find(item.pid).update_index
       end
 
       let(:sample_item_as_csv_export) {
